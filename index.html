@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Presidential Way Records</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0d0d0d;
+      color: white;
+      scroll-behavior: smooth;
+    }
+    header {
+      background-color: rgba(0,0,0,0.85);
+      padding: 1em 2em;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(5px);
+    }
+    .logo {
+      color: gold;
+      font-size: 1.3em;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav {
+      display: flex;
+      gap: 1em;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s;
+      font-size: 0.95em;
+    }
+    nav a:hover {
+      color: gold;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.8em;
+      color: gold;
+      cursor: pointer;
+    }
+    section {
+      padding: 5em 2em;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+    .bg-hero, .bg-about, .bg-artists, .bg-music, .bg-submissions, .bg-contact {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .bg-hero {
+      background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1511379938547-c1f69419868d');
+    }
+    .bg-about {
+      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2');
+    }
+    .bg-artists {
+      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4');
+    }
+    .bg-music {
+      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4');
+    }
+    .bg-submissions {
+      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1487180144351-b8472da7d491');
+    }
+    .bg-contact {
+      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1515169067865-5387ec356754');
+    }
+    h1, h2 {
+      color: gold;
+      margin-bottom: 0.5em;
+    }
+    .btn {
+      background-color: gold;
+      color: black;
+      padding: 0.8em 1.5em;
+      text-decoration: none;
+      border-radius: 5px;
+      display: inline-block;
+      margin-top: 1em;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background-color: orange;
+    }
+    footer {
+      text-align: center;
+      padding: 1em;
+      background-color: black;
+      font-size: 0.9em;
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease-out, transform 1s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    iframe {
+      margin-top: 1em;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 500px;
+    }
+    ul.artist-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 1em;
+      color: white;
+      font-size: 1.1em;
+    }
+    ul.artist-list li {
+      margin: 0.3em 0;
+    }
+    @media (max-width: 768px) {
+      section {
+        padding: 4em 1em;
+      }
+      nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        background-color: rgba(0,0,0,0.95);
+        padding: 1em;
+        border-radius: 8px;
+      }
+      nav.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="#home" class="logo">Presidential Way Records</a>
+  <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+  <nav id="navbar">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#artists">Artists</a>
+    <a href="#music">Music</a>
+    <a href="#submissions">Submissions</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home" class="bg-hero fade-in">
+  <h1>Welcome to Presidential Way Records</h1>
+  <p>Where music meets greatness.</p>
+</section>
+
+<section id="about" class="bg-about fade-in">
+  <h2>About Us</h2>
+  <p>Presidential Way Records is dedicated to discovering and promoting the next generation of music legends.</p>
+</section>
+
+<section id="artists" class="bg-artists fade-in">
+  <h2>Our Artists</h2>
+  <ul class="artist-list">
+    <li>Loyal Wurld</li>
+    <li>Artist Two</li>
+    <li>Artist Three</li>
+    <li>Artist Four</li>
+  </ul>
+  <iframe src="https://open.spotify.com/embed/artist/00KTncZsSFs4eeaqolvH2e"
+    height="380" frameborder="0" allow="encrypted-media">
+  </iframe>
+</section>
+
+<section id="music" class="bg-music fade-in">
+  <h2>PW Records Radio</h2>
+  <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1E4yHmckGi2q08?utm_source=generator"
+    height="380" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy">
+  </iframe>
+</section>
+
+<section id="submissions" class="bg-submissions fade-in">
+  <h2>Artist Submissions</h2>
+  <p>Ready to join us? Submit your music below.</p>
+  <a href="https://forms.gle/VDQmLMT4monahFiG9" target="_blank" class="btn">Submit Here</a>
+</section>
+
+<section id="contact" class="bg-contact fade-in">
+  <h2>Contact Us</h2>
+  <p>Email: contact@presidentialwayrecords.com</p>
+  <p>Follow us on social media for updates.</p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Presidential Way Records. All rights reserved.</p>
+</footer>
+
+<script>
+  // Fade-in animation
+  const faders = document.querySelectorAll('.fade-in');
+  const appearOnScroll = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.1 });
+  faders.forEach(fader => appearOnScroll.observe(fader));
+
+  // Mobile menu toggle
+  document.getElementById('menu-toggle').addEventListener('click', function() {
+    document.getElementById('navbar').classList.toggle('active');
+  });
+</script>
+
+</body>
+</html>
+
